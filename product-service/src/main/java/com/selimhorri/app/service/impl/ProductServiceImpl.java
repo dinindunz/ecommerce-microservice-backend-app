@@ -35,6 +35,16 @@ public class ProductServiceImpl implements ProductService {
 	}
 	
 	@Override
+	public List<ProductDto> findByCategory(final Integer categoryId) {
+		log.info("*** ProductDto List, service; fetch products by category *");
+		return this.productRepository.findByCategory_CategoryId(categoryId)
+				.stream()
+					.map(ProductMappingHelper::map)
+					.distinct()
+					.collect(Collectors.toUnmodifiableList());
+	}
+	
+	@Override
 	public ProductDto findById(final Integer productId) {
 		log.info("*** ProductDto, service; fetch product by id *");
 		return this.productRepository.findById(productId)

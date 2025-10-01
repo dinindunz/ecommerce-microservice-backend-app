@@ -7,6 +7,7 @@ import com.selimhorri.app.dto.ProductDto;
 public interface ProductService {
 	
 	List<ProductDto> findAll();
+	List<ProductDto> findByCategory(final Integer categoryId);
 	ProductDto findById(final Integer productId);
 	ProductDto save(final ProductDto productDto);
 	ProductDto update(final ProductDto productDto);

@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.selimhorri.app.dto.ProductDto;
@@ -32,6 +33,16 @@ public class ProductResource {
 	@GetMapping
 	public ResponseEntity<DtoCollectionResponse<ProductDto>> findAll() {
 		log.info("*** ProductDto List, controller; fetch all categories *");
+		return ResponseEntity.ok(new DtoCollectionResponse<>(this.productService.findAll()));
+	}
+	
+	@GetMapping("/find")
+	public ResponseEntity<DtoCollectionResponse<ProductDto>> findByCategory(
+			@RequestParam(name = "category", required = false) final Integer categoryId) {
+		log.info("*** ProductDto List, controller; fetch products by category *");
+		if (categoryId != null) {
+			return ResponseEntity.ok(new DtoCollectionResponse<>(this.productService.findByCategory(categoryId)));
+		}
 		return ResponseEntity.ok(new DtoCollectionResponse<>(this.productService.findAll()));
 	}
 	
